@@ -1112,8 +1112,9 @@ impl App {
             ui.label(self.t(T::AboutText));
             ui.add_space(4.0);
             ui.horizontal_wrapped(|ui| {
-                ui.hyperlink_to(self.t(T::GithubPage), env!("CARGO_PKG_REPOSITORY"));
-                ui.hyperlink_to(
+                external_link(ui, self.t(T::GithubPage), env!("CARGO_PKG_REPOSITORY"));
+                external_link(
+                    ui,
                     self.t(T::ReportIssue),
                     concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/new"),
                 );
@@ -1134,7 +1135,7 @@ impl App {
                     ("nvuv", "https://github.com/doums/nvuv"),
                     ("PenguinBurner", "https://github.com/jpietek/PenguinBurner"),
                 ] {
-                    ui.hyperlink_to(name, url);
+                    external_link(ui, name, url);
                 }
             });
             ui.add_space(4.0);
@@ -1469,4 +1470,12 @@ fn save_png(path: &std::path::Path, img: &egui::ColorImage) -> std::io::Result<(
     let bytes: Vec<u8> = img.pixels.iter().flat_map(|c| c.to_array()).collect();
     w.write_image_data(&bytes).map_err(std::io::Error::other)?;
     Ok(())
+}
+
+/// A link that opens `url` in the browser. eframe is built without its `links`
+/// feature, so `hyperlink_to` would not open anything.
+fn external_link(ui: &mut egui::Ui, text: impl Into<egui::WidgetText>, url: &str) {
+    if ui.link(text).on_hover_text(url).clicked() {
+        desktop::open_external(url);
+    }
 }

@@ -4,6 +4,8 @@
 
 - Settings → About: links to the GitHub page and to "Report an issue",
   the license, and the non-affiliation note on its own line.
+- Settings → About: the links open in the browser again (they did nothing,
+  because eframe is built without its `links` feature).
 
 ## 0.1.1 — 2026-10-21
 
