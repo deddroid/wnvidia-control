@@ -1111,6 +1111,19 @@ impl App {
             )));
             ui.label(self.t(T::AboutText));
             ui.add_space(4.0);
+            ui.horizontal_wrapped(|ui| {
+                ui.hyperlink_to(self.t(T::GithubPage), env!("CARGO_PKG_REPOSITORY"));
+                ui.hyperlink_to(
+                    self.t(T::ReportIssue),
+                    concat!(env!("CARGO_PKG_REPOSITORY"), "/issues/new"),
+                );
+            });
+            ui.label(format!(
+                "{}: {}",
+                self.t(T::License),
+                env!("CARGO_PKG_LICENSE")
+            ));
+            ui.add_space(4.0);
             ui.label(dim(self.t(T::Credits)));
             ui.label("deddroid · Claude (Anthropic)");
             ui.horizontal_wrapped(|ui| {
@@ -1124,10 +1137,8 @@ impl App {
                     ui.hyperlink_to(name, url);
                 }
             });
-            ui.hyperlink_to(
-                "github.com/deddroid/wnvidia-control",
-                "https://github.com/deddroid/wnvidia-control",
-            );
+            ui.add_space(4.0);
+            ui.label(dim(self.t(T::NotAffiliated)));
         });
         if changed {
             self.save_settings();

@@ -157,8 +157,12 @@ strings! {
     Autostart => "Start at login", "Avvia all'accesso";
     TrayRestart => "Tray changes take effect at the next start.", "Le modifiche al vassoio valgono dal prossimo avvio.";
     About => "About", "Informazioni";
-    AboutText => "Overclocking, undervolting, power limit and fan curves for NVIDIA GPUs on Linux. Unofficial, not affiliated with NVIDIA.", "Overclock, undervolt, limite di potenza e curve ventole per GPU NVIDIA su Linux. Non ufficiale, non affiliato a NVIDIA.";
+    AboutText => "Overclocking, undervolting, power limit and fan curves for NVIDIA GPUs on Linux.", "Overclock, undervolt, limite di potenza e curve ventole per GPU NVIDIA su Linux.";
+    GithubPage => "GitHub page", "Pagina GitHub";
+    ReportIssue => "Report an issue", "Segnala un problema";
+    License => "License", "Licenza";
     Credits => "Credits", "Riconoscimenti";
+    NotAffiliated => "Unofficial project, not affiliated with or endorsed by NVIDIA.", "Progetto non ufficiale, non affiliato né approvato da NVIDIA.";
 
     Daemon => "Daemon", "Servizio";
     DaemonOk => "Service running", "Servizio attivo";
