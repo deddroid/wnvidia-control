@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Settings → About: links to the GitHub page and to "Report an issue",
+  the license, and the non-affiliation note on its own line.
+
 ## 0.1.1 — 2026-10-21
 
 - `wnvctl power`: prints only the GPU power draw, for overlays such as
